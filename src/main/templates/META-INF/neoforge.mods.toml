@@ -51,7 +51,9 @@ side = "BOTH"
 [[dependencies.${mod_id}]]
 modId = "botania"
 type = "required"
-versionRange = "[2.0.1,3)"
+# Botania Revived 2.0.1 and newer. The upper bound keeps out official Botania, which shares the mod id and numbers
+# its builds in the hundreds (454 and up) but can't run this mod.
+versionRange = "[2.0.1,100)"
 ordering = "AFTER"
 side = "BOTH"
 
