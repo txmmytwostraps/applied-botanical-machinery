@@ -37,6 +37,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.NotNull;
@@ -332,7 +333,8 @@ public class EntityManaSparkPattern extends SparkBaseEntity implements ManaSpark
         this.notifyOthers(this.getNetwork());
     }
 
-    public @NotNull InteractionResult interact(Player player, @NotNull InteractionHand hand) {
+    @Override
+    public @NotNull InteractionResult interact(Player player, @NotNull InteractionHand hand, @NotNull Vec3 location) {
         ItemStack stack = player.getItemInHand(hand);
         if (this.isAlive() && !stack.isEmpty()) {
             SparkUpgradeType upgrade = this.getUpgrade();
